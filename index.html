@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SensyFire 🔥 — Sensibilidades Free Fire</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@300;500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- FontAwesome -->
+  <script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root{
+      --bg:#070607;
+      --panel:#0f0f10;
+      --red:#ff2b2b;
+      --red-soft:#ff4b4b;
+      --glass: rgba(255,255,255,0.03);
+      --glass-2: rgba(255,255,255,0.02);
+      --text:#e9e9e9;
+      --muted:#a8a8a8;
+      --neon: 0 0 18px rgba(255,43,43,0.18), 0 0 40px rgba(255,43,43,0.08);
+      --radius:14px;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#030203 0%,#070607 60%);color:var(--text);}
+
+    /* Particles canvas */
+    #particles{position:fixed;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen;opacity:0.5}
+
+    /* Navbar */
+    .navbar{position:sticky;top:0;z-index:30;background:linear-gradient(90deg, rgba(0,0,0,0.6), rgba(0,0,0,0.35));backdrop-filter: blur(6px);padding:14px 28px;display:flex;align-items:center;gap:20px}
+    .logo{display:flex;gap:10px;align-items:center;font-family:'Orbitron';font-weight:700;font-size:20px}
+    .logo .flame{font-size:22px;margin-top:-2px;filter:drop-shadow(0 6px 12px rgba(255,43,43,0.12));}
+    .navlinks{margin-left:auto;display:flex;gap:18px;align-items:center}
+    .navlinks a{color:var(--text);text-decoration:none;padding:8px 12px;border-radius:10px;transition:all .18s}
+    .navlinks a:hover{background:rgba(255,43,43,0.07);transform:translateY(-3px)}
+    .cta{background:linear-gradient(90deg,var(--red),var(--red-soft));padding:8px 14px;border-radius:12px;color:#fff;font-weight:600}
+
+    /* Container */
+    .container{width:min(1200px,94%);margin:30px auto;position:relative;z-index:2}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:28px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;padding:28px;box-shadow:var(--neon);border:1px solid rgba(255,43,43,0.06)}
+    .hero h1{font-family:'Orbitron';font-weight:700;font-size:34px;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 20px}
+    .hero .hero-actions{display:flex;gap:12px;align-items:center}
+
+    .bg-illustration{height:320px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(180deg,#000000,#000000);display:flex;align-items:center;justify-content:center}
+    .bg-illustration:before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 15% 20%, rgba(255,43,43,0.08), transparent 8%);}
+    .bg-illustration img{width:110%;transform:scale(1.05);opacity:0.85}
+
+    /* Generator */
+    .generator{display:flex;flex-direction:column;gap:14px}
+    .row{display:flex;gap:12px}
+    .field{flex:1;background:var(--glass);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:8px}
+    .select, .input{width:100%;padding:10px;border-radius:8px;border:0;background:transparent;color:var(--text);font-weight:600}
+
+    .generate-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;background:linear-gradient(90deg,var(--red),#ff6161);border-radius:12px;border:none;color:white;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(255,43,43,0.12);transition:transform .18s}
+    .generate-btn.loading{opacity:0.9}
+    .generate-btn:active{transform:translateY(2px)}
+
+    .results{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px;border:1px solid rgba(255,43,43,0.04);transition:transform .18s}
+    .card:hover{transform:translateY(-6px)}
+    .sens-title{font-weight:700}
+    .sens-value{font-family:'Orbitron';font-size:20px;color:var(--red);margin-top:6px}
+
+    /* Sections */
+    .section{margin:22px 0}
+    .section h2{font-family:'Orbitron';font-size:18px;margin:0 0 12px}
+    .cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .tip-card{padding:14px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));border-radius:12px;border:1px solid rgba(255,43,43,0.03)}
+
+    /* FAQ */
+    .faq-item{background:var(--glass);border-radius:10px;padding:12px;border:1px solid rgba(255,255,255,0.02);cursor:pointer}
+    .faq-item h3{margin:0;display:flex;justify-content:space-between;align-items:center}
+    .faq-answer{max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 0}
+    .faq-item.open .faq-answer{max-height:260px;padding:12px 0}
+
+    /* Footer */
+    footer{margin-top:24px;padding:20px;border-top:1px solid rgba(255,255,255,0.03);display:flex;justify-content:space-between;align-items:center}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .results{grid-template-columns:1fr}
+    }
+
+    /* small niceties */
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,43,43,0.06);font-weight:600}
+
+    /* Loading spinner */
+    .spinner{width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,0.12);border-top-color:var(--red);animation:spin .9s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* Last generated list */
+    .history{display:flex;flex-direction:column;gap:8px}
+    .history .hist-item{display:flex;justify-content:space-between;gap:8px;padding:10px;border-radius:10px;background:var(--glass-2);border:1px solid rgba(255,255,255,0.02)}
+
+  </style>
+</head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff2b2b">
+
+<body>
+  <canvas id="particles"></canvas>
+  <header class="navbar container">
+    <div class="logo"><span class="flame">🔥</span>SensyFire</div>
+    <nav class="navlinks">
+      <a href="#inicio">Início</a>
+      <a href="#sensibilidades">Sensibilidades</a>
+      <a href="#config">Configurações</a>
+      <a href="#dicas">Dicas</a>
+      <a href="#faq">Tirar Dúvidas</a>
+      <a class="cta" href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <div class="hero-card">
+        <h1>Encontre a sensibilidade perfeita para dominar o campo de batalha!</h1>
+        <p>Gerador inteligente de sensibilidades para Free Fire — otimizado para celular, iPhone e emulador. Ajuste sua DPI e teste as sensis mais populares.</p>
+        <div class="hero-actions">
+          <button class="generate-btn" id="jumpGen"><i class="fa fa-magic"></i> Gerar Sensibilidade</button>
+          <div class="pill">Tema: Gamer • Neon</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="bg-illustration">
+          <!-- imagem estilizada (use sua própria imagem se quiser) -->
+          <img src="logo.png" alt="Free Fire players"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- GENERATOR -->
+    <section id="sensibilidades" class="section hero-card">
+      <h2>Gerador de Sensibilidade</h2>
+      <div class="generator">
+        <div class="row">
+          <div class="field">
+            <label>Tipo de dispositivo</label>
+            <select id="device" class="select">
+              <option value="android">Celular Android</option>
+              <option value="iphone">iPhone</option>
+              <option value="emulator">Emulador</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>DPI</label>
+            <input id="dpi" class="input" type="number" value="480" min="120" max="2400" />
+          </div>
+          <div class="field">
+            <label>Estilo</label>
+            <select id="style" class="select">
+              <option value="aggressive">Agresivo (mirar rápido)</option>
+              <option value="balanced" selected>Balanceado</option>
+              <option value="steady">Estável (controle recoil)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:center;">
+          <button id="generate" class="generate-btn"><span id="genIcon">🔮</span> Gerar</button>
+          <div class="muted">Últimas sensis salvas</div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
+          <div style="flex:1;min-width:260px">
+            <div class="results" id="results">
+              <!-- resultados aparecerão aqui -->
+            </div>
+          </div>
+          <aside style="width:300px;">
+            <div class="hero-card">
+              <h3 class="muted">Histórico</h3>
+              <div class="history" id="historyList"></div>
+              <button id="clearHist" style="margin-top:10px;padding:8px 10px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);cursor:pointer">Limpar histórico</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="config" class="section">
+      <h2>Melhores Sensibilidades do Mês</h2>
+      <div class="cards-grid">
+        <div class="tip-card">
+          <strong>1. Pro Aim</strong>
+          <p class="muted">Geral: 46 • Mira: 56 • Red Dot: 64</p>
+        </div>
+        <div class="tip-card">
+          <strong>2. Controle Recoil</strong>
+          <p class="muted">Geral: 28 • Mira: 32 • 4x: 14</p>
+        </div>
+        <div class="tip-card">
+          <strong>3. Sniper Master</strong>
+          <p class="muted">AWM: 7 • 2x: 11 • Mira: 9</p>
+        </div>
+        <div class="tip-card">
+          <strong>4. Emulador Pro</strong>
+          <p class="muted">Geral: 180 • Mira: 220 • Red Dot: 200</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="dicas" class="section hero-card">
+      <h2>Configurações Profissionais & Dicas para Melhorar o Recuo</h2>
+      <div class="cards-grid">
+        <div class="tip-card">
+          <h4>Config profissional</h4>
+          <p class="muted">Use sempre sensibilidade testada por 24h. Ajuste vertical e horizontal separadamente quando possível.</p>
+        </div>
+        <div class="tip-card">
+          <h4>Melhorar recuo</h4>
+          <p class="muted">Pratique em modo treino com AK e M4. Use bursts e aprenda a compensar com o dedo.</p>
+        </div>
+        <div class="tip-card">
+          <h4>FPS estável</h4>
+          <p class="muted">Ative desempenho alto, limite de frame e limpe apps em segundo plano.</p>
+        </div>
+        <div class="tip-card">
+          <h4>Top Jogadores</h4>
+          <p class="muted">Veja perfis e tente replicar sensis — adapte ao seu estilo e DPI.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <h2>Perguntas Frequentes</h2>
+      <div class="faq-list">
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <h3>Qual é a melhor sensi pra capa? <span>+</span></h3>
+          <div class="faq-answer"><p class="muted">A sensibilidade de capa depende de sua mira: jogadores que miram rápido preferem sensis maiores (40-60 geral). Teste no treino e adapte.</p></div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <h3>Muda algo entre emulador e celular? <span>+</span></h3>
+          <div class="faq-answer"><p class="muted">Sim. Emulador usa DPI e conversão diferente — geralmente números maiores (ex.: 180-220) do que em celulares.</p></div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <h3>Como aumentar o FPS? <span>+</span></h3>
+          <div class="faq-answer"><p class="muted">Ative modo de desempenho, limite frames, diminua resolução e mantenha o dispositivo refrigerado.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / FOOTER -->
+    <section id="contato" class="section hero-card">
+      <h2>Contato</h2>
+      <p class="muted">Quer feedback de uma sensi? Envie sua sensibilidade e dispositivo, responderemos com dicas.</p>
+      <form onsubmit="event.preventDefault();alert('Obrigado! (placeholder)')" style="display:flex;gap:12px;flex-wrap:wrap">
+        <input placeholder="Seu nome" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--text)">
+        <input placeholder="Email" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--text)">
+        <button class="generate-btn" style="padding:10px 16px">Enviar</button>
+      </form>
+    </section>
+
+    <footer>
+      <div>&copy; <span id="year"></span> SensyFire • Todos os direitos reservados</div>
+      <div class="muted">Siga: <i class="fa fa-twitter"></i> @SensyFire • <i class="fa fa-youtube"></i></div>
+    </footer>
+  </main>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple particle background (lightweight)
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let w=canvas.width=innerWidth; let h=canvas.height=innerHeight; window.addEventListener('resize',()=>{w=canvas.width=innerWidth;h=canvas.height=innerHeight})
+    const parts=[]; const P=80;
+    for(let i=0;i<P;i++) parts.push({x:Math.random()*w,y:Math.random()*h, r:Math.random()*1.8+0.4, vx:(Math.random()-0.5)*0.2, vy:(Math.random()-0.5)*0.2, alpha:Math.random()*0.6+0.1})
+    function anim(){ ctx.clearRect(0,0,w,h); for(const p of parts){ p.x+=p.vx; p.y+=p.vy; if(p.x<0)p.x=w; if(p.x>w)p.x=0; if(p.y<0)p.y=h; if(p.y>h)p.y=0; ctx.beginPath(); ctx.fillStyle='rgba(255,43,43,'+p.alpha+')'; ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill(); }
+      requestAnimationFrame(anim);
+    }
+    anim();
+
+    // FAQ toggle
+    function toggleFaq(el){ el.classList.toggle('open'); }
+
+    // Sensitivity generation logic
+    function generateSens(device, dpi, style){
+      // Base factors by device
+      const deviceFactor = {android:1.0, iphone:0.88, emulator:3.6}[device] || 1;
+      // style multipliers
+      const styleFactor = {aggressive:1.18, balanced:1.0, steady:0.78}[style] || 1;
+      // DPI normalization (120-2400) -> normalized value
+      const dpiNorm = Math.max(120, Math.min(2400, dpi))/480; // 480 is base
+
+      // categories and base numbers (these are heuristics, tweak as needed)
+      const base = {
+        Geral: 26,
+        Mira: 32,
+        'Red Dot': 40,
+        '2x': 12,
+        '4x': 9,
+        AWM: 7,
+        Olhadinha: 14
+      };
+
+      const out={};
+      for(const k in base){
+        // compute: base * deviceFactor * styleFactor * dpiNorm with a bit of randomness
+        const raw = base[k] * deviceFactor * styleFactor * dpiNorm * (0.9 + Math.random()*0.2);
+        // rounding rules: emulator gets larger numbers
+        const val = (device==='emulator') ? Math.round(raw*6) : Math.round(raw*10)/10;
+        out[k]=val;
+      }
+      return out;
+    }
+
+    const resultsEl = document.getElementById('results');
+    const historyList = document.getElementById('historyList');
+
+    function renderResults(obj){
+      resultsEl.innerHTML='';
+      for(const k in obj){
+        const card=document.createElement('div');card.className='card';
+        card.innerHTML=`<div class="sens-title">${k}</div><div class="sens-value">${obj[k]}</div><div class="muted" style="margin-top:6px;font-size:13px">Clique para copiar</div>`;
+        card.addEventListener('click',()=>{navigator.clipboard.writeText(obj[k]+'').then(()=>{card.style.transform='scale(1.03)';setTimeout(()=>card.style.transform='',240)});
+        });
+        resultsEl.appendChild(card);
+      }
+    }
+
+    // localStorage history
+    function saveHistory(entry){
+      const hist = JSON.parse(localStorage.getItem('sensy_history')||'[]');
+      hist.unshift(entry); if(hist.length>8) hist.pop(); localStorage.setItem('sensy_history',JSON.stringify(hist)); renderHistory();
+    }
+    function renderHistory(){
+      const hist = JSON.parse(localStorage.getItem('sensy_history')||'[]'); historyList.innerHTML='';
+      hist.forEach(h=>{
+        const el=document.createElement('div');el.className='hist-item';
+        el.innerHTML=`<div><strong>${h.device.toUpperCase()}</strong><div class="muted">DPI ${h.dpi} • ${h.style}</div></div><div style="text-align:right"><div class="sens-value" style="font-size:16px">${h.summary}</div><button style="margin-top:6px;padding:6px 8px;border-radius:8px;border:0;background:transparent;color:var(--muted);cursor:pointer">Copiar</button></div>`;
+        el.querySelector('button').addEventListener('click',()=>{navigator.clipboard.writeText(h.summary)})
+        historyList.appendChild(el);
+      })
+    }
+
+    document.getElementById('clearHist').addEventListener('click',()=>{localStorage.removeItem('sensy_history');renderHistory();});
+
+    // Generate button behaviour
+    const genBtn = document.getElementById('generate');
+    const jumpGen = document.getElementById('jumpGen');
+    function startLoading(){ genBtn.disabled=true; genBtn.classList.add('loading'); genBtn.innerHTML='<div class="spinner"></div> Gerando...'; }
+    function stopLoading(){ genBtn.disabled=false; genBtn.classList.remove('loading'); genBtn.innerHTML='<span id="genIcon">🔮</span> Gerar'; }
+
+    genBtn.addEventListener('click',async ()=>{
+      startLoading();
+      // small simulated delay
+      await new Promise(r=>setTimeout(r,700+(Math.random()*700)));
+      const device=document.getElementById('device').value;
+      const dpi=parseInt(document.getElementById('dpi').value)||480;
+      const style=document.getElementById('style').value;
+      const out = generateSens(device,dpi,style);
+      renderResults(out);
+      // compose a compact summary
+      const summary = `G:${out.Geral} • M:${out.Mira} • R:${out['Red Dot']}`;
+      saveHistory({device,dpi,style,summary,when:Date.now()});
+      stopLoading();
+    });
+
+    jumpGen.addEventListener('click',()=>{document.getElementById('device').focus();document.getElementById('generate').click();})
+
+    // on load restore history
+    renderHistory();
+
+    // simple keyboard accessibility: press G to generate
+    window.addEventListener('keydown',(e)=>{if(e.key.toLowerCase()==='g'){document.getElementById('generate').click();}})
+
+    // sw.js
+self.addEventListener("install", e => {
+  e.waitUntil(
+    caches.open("sensyfire-cache").then(cache => {
+      return cache.addAll(["/", "/index.html"]);
+    })
+  );
+});
+self.addEventListener("fetch", e => {
+  e.respondWith(
+    caches.match(e.request).then(res => res || fetch(e.request))
+  );
+});
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+
+  </script>
+  
+</body>
+</html>
